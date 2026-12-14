@@ -1,0 +1,1 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.wifishare.tests"><uses-sdk android:minSdkVersion="29" android:targetSdkVersion="36"/><application android:label="WiFi Share Tests"/><instrumentation android:name="local.wifishare.tests.ShareTest" android:targetPackage="local.wifishare.app" android:functionalTest="true"/></manifest>

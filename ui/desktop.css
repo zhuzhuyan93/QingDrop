@@ -1,0 +1,296 @@
+.desktop-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.utility-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: #ebebf0;
+  color: #62626a;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.utility-button svg {
+  width: 15px;
+  height: 15px;
+}
+@media (max-width: 415px) {
+  .desktop-toolbar {
+    gap: 5px;
+  }
+  .desktop-toolbar .utility-button {
+    padding: 0 8px;
+    gap: 4px;
+  }
+  .desktop-toolbar svg {
+    display: none;
+  }
+}
+@media (pointer: coarse) {
+  .utility-button {
+    min-height: 44px;
+    font-size: 14px;
+  }
+}
+.utility-button:hover {
+  background: #e2e2e9;
+  color: #303036;
+}
+.pending-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.connection-dialog {
+  width: calc(100vw - 40px);
+  max-width: 390px;
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 24px;
+  padding: 24px;
+  color: #1d1d1f;
+  background: #f5f5f7;
+  box-shadow: 0 16px 60px #0002;
+}
+.connection-dialog::backdrop {
+  background: #1d1d1f35;
+  backdrop-filter: blur(5px);
+}
+.dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dialog-heading h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.4px;
+}
+.dialog-heading .icon-button {
+  width: 36px;
+  height: 36px;
+  margin-right: -6px;
+  color: #85858d;
+}
+.dialog-caption {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 8px 0 20px;
+  overflow-wrap: anywhere;
+}
+.settings-card {
+  border-radius: 18px;
+  background: white;
+  overflow: hidden;
+}
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 18px;
+  gap: 16px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.switch {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 46px;
+  height: 28px;
+  border-radius: 20px;
+  background: #d9d9df;
+  margin: 0;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.switch:before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 4px #0002;
+  transition: transform 0.15s;
+}
+.switch:checked {
+  background: var(--blue);
+}
+.switch:checked:before {
+  transform: translateX(18px);
+}
+.switch:focus-visible {
+  outline: 3px solid #80baff;
+  outline-offset: 3px;
+}
+.password-setting {
+  margin: 0 18px;
+  padding: 15px 0 16px;
+  border-top: 1px solid var(--line);
+}
+.password-setting label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+.password-setting input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: #f5f5f7;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  color: #1d1d1f;
+  outline: none;
+  font-size: 20px;
+  font-weight: 550;
+  letter-spacing: 0.7px;
+}
+.password-setting input:focus {
+  border-color: #007aff55;
+  background: #f1f5fc;
+}
+.password-setting p {
+  font-size: 11px;
+  color: #8b8b91;
+  margin: 9px 0 0;
+}
+.access-help {
+  min-height: 36px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 12px 2px 18px;
+}
+.address-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 18px;
+  padding: 12px;
+  background: white;
+  border-radius: 18px;
+}
+.address-row > div {
+  min-width: 0;
+}
+.address-row span {
+  font-size: 11px;
+  color: #8b8b91;
+}
+.address-row #computerAddress {
+  font-size: 13px;
+  color: #62626a;
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+.address-row button {
+  min-width: 55px;
+}
+.connection-dialog > .primary {
+  min-height: 48px;
+  font-size: 15px;
+  border-radius: 14px;
+}
+.settings-error {
+  font-size: 12px;
+  color: #d03939;
+  margin: 0 0 12px;
+}
+.connection-dialog[open] {
+  animation: dialog-in 0.16s ease-out;
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .connection-dialog[open] {
+    animation: none;
+  }
+  .switch,
+  .switch:before {
+    transition: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .connection-dialog::backdrop {
+    backdrop-filter: none;
+  }
+}
+
+.address-row img {
+  width: 124px;
+  max-width: 45%;
+  height: auto;
+  image-rendering: pixelated;
+}
+.address-row #computerAddress {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  user-select: all;
+  line-height: 1.55;
+}
+.address-row .compact-button {
+  min-height: 34px;
+  font-size: 12px;
+  padding: 0;
+}
+.connection-dialog .settings-card {
+  margin-bottom: 16px;
+}
+.permission-row,
+.app-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 15px;
+  margin: -6px 0 18px;
+  gap: 12px;
+  background: #e6f0ff;
+  color: #174a86;
+  font-size: 13px;
+  border-radius: 14px;
+  text-align: left;
+}
+.permission-row span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.permission-row strong {
+  white-space: nowrap;
+  font-weight: 600;
+}
+.app-link {
+  justify-content: center;
+  text-decoration: none;
+}
+.connection-dialog {
+  scrollbar-width: thin;
+}
