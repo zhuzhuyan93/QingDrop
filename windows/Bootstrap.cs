@@ -13,7 +13,7 @@ static class Bootstrap
         {
             string dir =
                 Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                             "WiFiShare", "app-1.3.0");
+                             "WiFiShare", "app-1.3.1");
             Directory.CreateDirectory(dir);
             string marker = Path.Combine(dir, "installed-v3");
             if (!File.Exists(marker))
@@ -32,7 +32,7 @@ static class Bootstrap
                             input.CopyTo(output);
                     }
                 }
-                File.WriteAllText(marker, "1.3.0");
+                File.WriteAllText(marker, "1.3.1");
             }
             if (args.Length > 0 && args[0] == "--extract-only")
                 return;

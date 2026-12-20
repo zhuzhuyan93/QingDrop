@@ -28,11 +28,15 @@
 
 | 平台 | 获取方式 | 运行条件 |
 | --- | --- | --- |
-| Windows | [下载 EXE](https://github.com/zhuzhuyan93/QingDrop/releases/download/v1.3.0/QingDrop-Windows-1.3.0.exe) | Windows 10 或 11 x64，.NET Framework 4.8 和 Edge WebView2 Runtime |
-| Android | [下载 APK](https://github.com/zhuzhuyan93/QingDrop/releases/download/v1.3.0/QingDrop-Android-1.3.0.apk) | Android 10 或更新系统，系统 WebView 可用 |
+| Windows | [下载 EXE 1.3.1](https://github.com/zhuzhuyan93/QingDrop/releases/download/v1.3.1/QingDrop-Windows-1.3.1.exe) | Windows 10 或 11 x64，.NET Framework 4.8 和 Edge WebView2 Runtime |
+| Android | [下载 APK 1.3.1](https://github.com/zhuzhuyan93/QingDrop/releases/download/v1.3.1/QingDrop-Android-1.3.1.apk) | Android 10 或更新系统，系统 WebView 可用 |
 | 手机浏览器 | 在电脑端打开 **连接手机**，用相机扫码 | 无需安装 APK，下载位置和剪贴板权限由浏览器管理 |
 
-[查看 v1.3.0 的发布说明和 SHA-256 校验文件](https://github.com/zhuzhuyan93/QingDrop/releases/tag/v1.3.0)。Windows 版本未做代码签名。请从本仓库的 Releases 获取文件，核对文件名和摘要后运行。下载页中的 **Source code** 是源码，直接使用请选择 EXE 或 APK。
+[v1.3.1 发布说明](https://github.com/zhuzhuyan93/QingDrop/releases/tag/v1.3.1) · [下载 SHA-256 校验清单](https://github.com/zhuzhuyan93/QingDrop/releases/download/v1.3.1/SHA256SUMS.txt)
+
+Windows 版本未做代码签名。请从本仓库的 Releases 获取文件，核对文件名和摘要后运行。下载页中的 **Source code** 是源码，直接使用请选择 EXE 或 APK。
+
+**从 1.3.0 升级**　电脑右键托盘图标，选择 **退出并停止共享**，再运行新版 EXE。手机直接安装新版 APK。建议两端一起更新，以便下载时暂停列表刷新。
 
 **从 WiFi 共享升级**　先从旧版 Windows 托盘菜单退出，再运行轻递。Android 可用相同签名的新版覆盖安装。原有共享目录和配对记录继续使用，旧下载保留在 `下载/WiFiShare`，新下载写入 `下载/QingDrop`。
 
@@ -56,7 +60,7 @@
 | --- | --- |
 | 从电脑发到手机 | 把文件拖进电脑窗口，或点 **共享文件夹** 放入文件。手机在 **文件** 页点 **下载**。 |
 | 从手机发到电脑 | 点 **上传文件**，可多选照片和文档。电脑点 **共享文件夹** 查看原件，也可逐个另存。 |
-| 查看下载进度 | Android 顶部显示文件名、百分比和传输量。下载中可取消，失败可重试，完成后点 **打开**。 |
+| 查看下载进度 | Android 顶部显示文件名、百分比和传输量，较长的下载会显示速度。临时断线时可查看重连次数。下载中可取消，失败可重试，完成后点 **打开**。 |
 | 复制一段链接或文字 | 在 **文本** 页粘贴或输入，点 **发送**。另一端收到后点 **复制**。电脑支持 `Ctrl + Enter` 发送。 |
 | 查看更早的文本 | 有多条记录时，展开 **之前的文本**，按时间选取。界面最多列出最近 20 条，磁盘上的旧记录不会自动删除。 |
 | 停止共享 | 关掉窗口后程序仍在托盘中运行。右键蓝色双箭头图标，选 **退出并停止共享**。 |
@@ -68,7 +72,9 @@
 </p>
 <p align="center"><sub>左图为电脑端换网确认，右图为手机端文本传递。截图来自独立测试环境，网络、密码、文件和文本均为示例。</sub></p>
 
-Android App 当前一次下载一个文件，下载完成前请保持应用打开。退出应用或切换电脑会中断下载。只有写入完成的文件才会出现在系统下载目录中。浏览器限制剪贴板访问时，可长按文本手动复制或粘贴。
+Android App 当前一次下载一个文件，下载完成前请保持应用打开。只有写入完成的文件才会出现在系统下载目录中。浏览器限制剪贴板访问时，可长按文本手动复制或粘贴。
+
+**弱网下载（1.3.1 起）**　网络顺畅时使用单条连接。速度持续偏低或传输中断时，如电脑支持分段且提供了文件版本信息，剩余至少 384 KiB 的文件内容会分成四段并行下载。中断时只重试未写完的部分，每段连续无进展最多重试 5 次。恢复时核对服务器返回的文件版本、字节位置和长度。当前仅在同一次下载任务内自动续传，取消、退出应用、切换电脑或网络后需重新下载。
 
 ## 连接排查
 
@@ -95,7 +101,8 @@ Android App 当前一次下载一个文件，下载完成前请保持应用打�
 <summary><strong>密码变更、下载失败或找不到文件怎么办？</strong></summary>
 
 - **密码变更**　重新打开电脑的 **连接手机** 核对当前密码。若手机还在尝试旧配对，进入 **连接设置 → 更换电脑** 后重新连接。
-- **下载中断**　确认电脑仍在运行、网络没有切换、手机存储空间充足，然后点 **重试**。重试从头下载。
+- **下载中断**　保持应用打开，等待自动重连。若最终提示失败，确认电脑仍在运行、网络没有切换、手机存储空间充足，再点 **重试** 开始新任务。
+- **速度很慢**　连接速率不等于文件传输速率。同一 Wi-Fi 下的手机和电脑也会受到无线干扰、丢包和其他设备争用信道的影响。可在路由器附近改用 5 GHz 网络，或让电脑使用网线，减少无线转发。切换网络后请先在电脑上确认新网络。
 - **查找文件**　Android 打开系统文件管理器的 **下载 → QingDrop**。浏览器下载请在浏览器的下载记录中查看。电脑以 **共享文件夹** 打开的路径为准。
 - **列表没有刷新**　点文件列表右侧的刷新图标。页面在前台时通常每 3 秒检查一次文件和文本。
 
@@ -138,6 +145,10 @@ Android 默认使用 `.build/` 下生成的本地调试密钥。调试包和发�
 ~~~powershell
 # Node.js 18+，验证桌面连接状态不会被本地文件刷新覆盖
 node --test tests/status.test.js
+
+# JDK 21，用本机临时 HTTP 服务模拟弱网、断线和文件变化
+javac -encoding UTF-8 -d .build tests/DownloadTransferTest.java android/src/local/wifishare/app/DownloadTransfer.java
+java -cp .build DownloadTransferTest
 
 # 在临时目录中测试密码、网络确认、监听地址与二维码
 python build.py windows --test

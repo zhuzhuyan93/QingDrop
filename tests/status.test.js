@@ -20,3 +20,25 @@ test('A local file refresh cannot imply LAN sharing is enabled', () => {
   assert.equal(statusText({ pending: false, online: true }, false), '连接中断');
   assert.equal(statusText(null), '已连接');
 });
+
+test('Background polls yield to active transfers and resume when idle', async () => {
+  const script = source.slice(source.indexOf('async function poll()'), source.indexOf("$('filesTab').onclick"));
+  let reads = 0;
+  const context = {
+    state: { logged: true, uploading: false, polling: false },
+    document: { hidden: false },
+    window: { qingDropDownloading: true },
+    refreshFiles: async () => reads++,
+    refreshText: async () => reads++,
+  };
+  vm.runInNewContext(script, context);
+  await context.poll();
+  context.window.qingDropDownloading = false;
+  context.state.uploading = true;
+  await context.poll();
+  assert.equal(reads, 0);
+  context.state.uploading = false;
+  await context.poll();
+  assert.equal(reads, 2);
+  assert.equal(context.state.polling, false);
+});

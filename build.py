@@ -14,7 +14,7 @@ from xml.etree import ElementTree
 
 
 ROOT = Path(__file__).resolve().parent
-VERSION = '1.3.0'
+VERSION = '1.3.1'
 ANDROID_VERSION = VERSION
 OUT = ROOT / 'dist'
 CACHE = Path(os.getenv('WIFISHARE_CACHE', ROOT / '.cache'))

@@ -363,7 +363,7 @@ async function login(e) {
   }
 }
 async function poll() {
-  if (state.polling || document.hidden) return;
+  if (state.polling || state.uploading || window.qingDropDownloading || document.hidden) return;
   state.polling = true;
   try {
     await refreshFiles();

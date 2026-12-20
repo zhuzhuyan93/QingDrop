@@ -50,7 +50,7 @@ final class Discovery {
         }
         return null;
     }
-    static HttpURLConnection connection(Context context, String url) throws Exception {
+    static HttpURLConnection connection(Context context, String url) throws IOException {
         Network n = wifi(context);
         if (n == null)
             throw new IOException("Wi-Fi unavailable");
@@ -63,8 +63,8 @@ final class Discovery {
         if (!url.equals(normalize(url)))
             throw new IOException("Invalid local address");
         HttpURLConnection c = connection(context, url + "/_ui/device.json");
-        c.setConnectTimeout(2200);
-        c.setReadTimeout(3000);
+        c.setConnectTimeout(4500);
+        c.setReadTimeout(5000);
         try {
             if (c.getResponseCode() != 200)
                 throw new IOException();
@@ -200,7 +200,7 @@ final class Discovery {
                 callback.failed(
                     "电脑上点「连接手机」，确认当前 Wi-Fi。若已开启，可用手机相机扫码，或手动填写地址。");
             }
-        }, 6000);
+        }, 10500);
     }
     private void cleanup() {
         workers.shutdownNow();

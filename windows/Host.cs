@@ -295,7 +295,7 @@ public class ShareForm : Form
         File.WriteAllText(
             Path.Combine(data, "ui", "device.json"),
             json.Serialize(new { app = "wifishare", id = settings.DeviceId, name = Environment.MachineName,
-                                 version = "1.3.0", passwordRequired = settings.RequirePassword }),
+                                 version = "1.3.1", passwordRequired = settings.RequirePassword }),
             new UTF8Encoding(false));
     }
     // Windows may withhold WLAN details when location access is unavailable.

@@ -365,8 +365,8 @@ public final class MainActivity extends Activity {
             + "\r\nContent-Disposition: form-data; name=\"cppwd\"\r\n\r\n" + pw + "\r\n--" + boundary
             + "--\r\n";
         HttpURLConnection c = Discovery.connection(this, target + "/");
-        c.setConnectTimeout(4000);
-        c.setReadTimeout(4000);
+        c.setConnectTimeout(8000);
+        c.setReadTimeout(12000);
         c.setRequestMethod("POST");
         c.setDoOutput(true);
         c.setRequestProperty("Content-Type", "multipart/form-data; boundary=" + boundary);
@@ -388,8 +388,8 @@ public final class MainActivity extends Activity {
         if (newCookies.isEmpty())
             throw new LoginRejected();
         HttpURLConnection check = Discovery.connection(this, target + "/?ls");
-        check.setConnectTimeout(4000);
-        check.setReadTimeout(4000);
+        check.setConnectTimeout(8000);
+        check.setReadTimeout(12000);
         check.setRequestProperty("Cookie", cookieHeader.toString());
         try {
             if (check.getResponseCode() != 200)
@@ -598,6 +598,11 @@ public final class MainActivity extends Activity {
     private void cancelDownload(){
         if(downloadJob!=null)downloadJob.cancel();
         downloadJob=null;
+        transferActive(false);
+    }
+    private void transferActive(boolean active) {
+        if (downloadPanel != null) downloadPanel.setKeepScreenOn(active);
+        if (web != null) web.evaluateJavascript("window.qingDropDownloading=" + active, null);
     }
     // Use the same units as the shared file list in ui/app.js.
     private String formatBytes(long amount) {
@@ -620,6 +625,7 @@ public final class MainActivity extends Activity {
             Toast.makeText(this,"请等待当前下载完成，或先点取消",Toast.LENGTH_SHORT).show();return;
         }
         final int generation=connectionGeneration;
+        transferActive(true);
         downloadPanel.setVisibility(View.VISIBLE);
         downloadName.setText(name);
         downloadStatus.setText("正在连接电脑…");
@@ -635,18 +641,21 @@ public final class MainActivity extends Activity {
         });
         downloadJob=new PhoneDownload(this,url,name,CookieManager.getInstance().getCookie(url),
             new PhoneDownload.Listener(){
-                public void progress(long done,long total){
+                public void progress(long done,long total,long speed,int retry){
                     if(generation!=connectionGeneration||downloadJob==null||!downloadAction.isEnabled())return;
                     downloadProgress.setIndeterminate(total<=0);
+                    String suffix = retry > 0 ? "  ·  正在重连 " + retry + "/5"
+                        : speed > 0 ? "  ·  " + formatBytes(speed) + "/s" : "";
                     if(total>0){
                         int value=(int)Math.min(999,done*1000.0/total);
                         downloadProgress.setProgress(value);
-                        downloadStatus.setText((value/10)+"%  ·  "+formatBytes(done)+" / "+formatBytes(total));
-                    }else downloadStatus.setText("已下载 "+formatBytes(done));
+                        downloadStatus.setText((value/10)+"%  ·  "+formatBytes(done)+" / "+formatBytes(total)+suffix);
+                    }else downloadStatus.setText("已下载 "+formatBytes(done)+suffix);
                 }
                 public void complete(Uri uri,String actual,String mime,long bytes){
                     if(generation!=connectionGeneration)return;
                     downloadJob=null;
+                    transferActive(false);
                     downloadProgress.setIndeterminate(false);
                     downloadProgress.setProgress(1000);
                     downloadName.setText(actual);
@@ -666,6 +675,7 @@ public final class MainActivity extends Activity {
                 public void failed(String message,boolean cancelled){
                     if(generation!=connectionGeneration)return;
                     downloadJob=null;
+                    transferActive(false);
                     downloadProgress.setVisibility(View.GONE);
                     downloadStatus.setText(cancelled?"已取消下载":"下载失败 · "+message);
                     downloadAction.setEnabled(true);
